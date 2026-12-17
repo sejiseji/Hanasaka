@@ -17,15 +17,15 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Unpack the verified static site
+      - name: Unpack the verified static site and the touch update
         shell: bash
         run: |
           set -euo pipefail
-          if [[ ! -f docs/index.html ]]; then
-            archive=Hanabira360-Standard-Pyxel-Pages.zip
-            echo "488b1a30b346221b1b95b92df939d0effd2cc7f965233c48e017f886a6684559  $archive" | sha256sum -c -
-            unzip -q "$archive" 'docs/*'
-          fi
+          base=Hanabira360-Standard-Pyxel-Pages.zip
+          touch=Hanabira360-Touch-R2-overlay.zip
+          printf '%s  %s\n' 488b1a30b346221b1b95b92df939d0effd2cc7f965233c48e017f886a6684559 "$base" 70747df51b3edbdaf79836a6c9323f8bc64bc8943b25e151f569734abab0521d "$touch" | sha256sum -c -
+          unzip -q "$base" 'docs/*'
+          unzip -oq "$touch" docs/index.html docs/Hanabira360.pyxapp
           test -f docs/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
