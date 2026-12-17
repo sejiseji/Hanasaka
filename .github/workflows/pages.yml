@@ -1,0 +1,44 @@
+name: Publish Sakura on Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: sakura-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Unpack the verified static site
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! -f docs/index.html ]]; then
+            archive=Hanabira360-Standard-Pyxel-Pages.zip
+            echo "488b1a30b346221b1b95b92df939d0effd2cc7f965233c48e017f886a6684559  $archive" | sha256sum -c -
+            unzip -q "$archive" 'docs/*'
+          fi
+          test -f docs/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
