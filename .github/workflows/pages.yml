@@ -104,6 +104,11 @@ jobs:
           unzip -oq "$lordface" docs/index.html docs/Hanabira360-R36.pyxapp
           echo "05f3d1ee7ec7b48dd8ad6bb0f36005d89175148db77e244a5655c93ac6fb8fa7  docs/index.html" | sha256sum -c -
           echo "caa35d90365f232580d1401a9d310cf1be87b7c08e75a834d5bbdf8f73ed90e7  docs/Hanabira360-R36.pyxapp" | sha256sum -c -
+          reverseswipe=Hanasaka-Reverse-Swipe-R37-overlay.zip
+          echo "3c6bbbfb77a518bb47a78def222a856b1d142a7cc05d2bd58544d9d2a811c0e3  $reverseswipe" | sha256sum -c -
+          unzip -oq "$reverseswipe" docs/index.html docs/Hanabira360-R37.pyxapp
+          echo "41fd840fef89a63ef5f9788ed6584d6166c96535c58a77192bd2d3991d12c511  docs/index.html" | sha256sum -c -
+          echo "3f7c2f91ec047bd0f95a6dc4060118aeca28d31adbdb9b81aba5cbbc8117a3d9  docs/Hanabira360-R37.pyxapp" | sha256sum -c -
           python3 - <<'PY'
           from hashlib import sha256
           from pathlib import Path
