@@ -80,6 +80,11 @@ jobs:
           test -s docs/r32/index.html && test -s docs/r32/Hanabira360-R32.pyxapp && test -s docs/r32/vendor/pyxel.js
           cp docs/r32/index.html docs/index.html
           cp docs/r32/Hanabira360-R32.pyxapp docs/Hanabira360-R32.pyxapp
+          trees=Hanasaka-Tree-Silhouettes-R33-overlay.zip
+          echo "a0271837a0c7875bc5d0d69bd473c70508f8042ac03cfcc125aa5cd07d0c07b9  $trees" | sha256sum -c -
+          unzip -oq "$trees" docs/index.html docs/Hanabira360-R33.pyxapp
+          echo "eb041401bd7a831449b30c3ed003b60108a5acf38621e6e5f381238269c948b0  docs/index.html" | sha256sum -c -
+          echo "6feceb7fdb3dd6c4bef84ef010d3fd5b75aec27d3ff9ffe9f4d87404f3973c43  docs/Hanabira360-R33.pyxapp" | sha256sum -c -
           test -s docs/index.html && test -s docs/Hanabira360.pyxapp
       - uses: actions/upload-pages-artifact@v3
         with:
