@@ -85,6 +85,23 @@ jobs:
           unzip -oq "$trees" docs/index.html docs/Hanabira360-R33.pyxapp
           echo "eb041401bd7a831449b30c3ed003b60108a5acf38621e6e5f381238269c948b0  docs/index.html" | sha256sum -c -
           echo "6feceb7fdb3dd6c4bef84ef010d3fd5b75aec27d3ff9ffe9f4d87404f3973c43  docs/Hanabira360-R33.pyxapp" | sha256sum -c -
+          startup=Hanasaka-R33-Loader-Fix-overlay.zip
+          echo "e322c096a9afff190f5692ed398d7bfb374cf88ecf4b0e22c7fa4800f782e419  $startup" | sha256sum -c -
+          unzip -oq "$startup" docs/index.html
+          echo "e7fd2c9f58ac592126949a08748b8429ad228b3115be7e5af14bcfcef085a1cc  docs/index.html" | sha256sum -c -
+          python3 - <<'PY'
+          from hashlib import sha256
+          from pathlib import Path
+          import re
+          html = Path('docs/index.html').read_text()
+          fetches = re.findall(r'fetch\("\./([\w.-]+\.pyxapp)"\)', html)
+          names = re.findall(r'name:"([\w.-]+\.pyxapp)"', html)
+          pins = re.findall(r'if\(sha!=="([a-f0-9]{64})"\)', html)
+          if len(fetches) != 1 or fetches != names or len(pins) != 1:
+              raise SystemExit('Invalid Pyxel launcher references/digest')
+          if sha256((Path('docs') / fetches[0]).read_bytes()).hexdigest() != pins[0]:
+              raise SystemExit('Launcher digest does not match deployed game')
+          PY
           test -s docs/index.html && test -s docs/Hanabira360.pyxapp
       - uses: actions/upload-pages-artifact@v3
         with:
