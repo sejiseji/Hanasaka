@@ -89,6 +89,11 @@ jobs:
           echo "e322c096a9afff190f5692ed398d7bfb374cf88ecf4b0e22c7fa4800f782e419  $startup" | sha256sum -c -
           unzip -oq "$startup" docs/index.html
           echo "e7fd2c9f58ac592126949a08748b8429ad228b3115be7e5af14bcfcef085a1cc  docs/index.html" | sha256sum -c -
+          levels=Hanasaka-Level-Points-R34-overlay.zip
+          echo "55b795cf6fccbfa65c647f435c1cb3cac8b4a7f3b2739418cab80b8512521840  $levels" | sha256sum -c -
+          unzip -oq "$levels" docs/index.html docs/Hanabira360-R34.pyxapp
+          echo "87a420e5255de356da71b3cd09980b5e8d2e3d263e081abb960521a25c546064  docs/index.html" | sha256sum -c -
+          echo "128fb8ad86124019fcd70356ede849a77f8ed3993dd71dbb7d11fd2888d72a34  docs/Hanabira360-R34.pyxapp" | sha256sum -c -
           python3 - <<'PY'
           from hashlib import sha256
           from pathlib import Path
