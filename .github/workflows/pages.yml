@@ -99,6 +99,11 @@ jobs:
           unzip -oq "$fireworks" docs/index.html docs/Hanabira360-R35.pyxapp
           echo "684c542cb314ebe6f6b2c43d04ab269a424043afe3f972e08c8eac4fb5cf4c17  docs/index.html" | sha256sum -c -
           echo "3e5e074188eb334658e98520ec079f37c2a3e50e27f10e525bdc7dbf9e329ad3  docs/Hanabira360-R35.pyxapp" | sha256sum -c -
+          lordface=Hanasaka-Lord-Face-R36-overlay.zip
+          echo "611c789c7ba3b920e48148f886d4a676ebcb605436f8c53137044210bd08b207  $lordface" | sha256sum -c -
+          unzip -oq "$lordface" docs/index.html docs/Hanabira360-R36.pyxapp
+          echo "05f3d1ee7ec7b48dd8ad6bb0f36005d89175148db77e244a5655c93ac6fb8fa7  docs/index.html" | sha256sum -c -
+          echo "caa35d90365f232580d1401a9d310cf1be87b7c08e75a834d5bbdf8f73ed90e7  docs/Hanabira360-R36.pyxapp" | sha256sum -c -
           python3 - <<'PY'
           from hashlib import sha256
           from pathlib import Path
