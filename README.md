@@ -1,11 +1,11 @@
 # 桜シミュレーション / Hanabira 360
 
-[🌸 GitHub Pages で遊ぶ / Play on GitHub Pages](https://sejiseji.github.io/sakura-simulation/?v=swipe-r3)
+[🌸 GitHub Pages で遊ぶ / Play on GitHub Pages](https://sejiseji.github.io/sakura-simulation/?v=coast-r4)
 
-満開の桜を一周しながら、舞う花びらを8枚集めるPyxelのミニゲームです。ゲーム画面を左右にスワイプ（PCではドラッグ）します。時間制限はありません。右上を押すとやり直せます。
+ページを開くとPyxelのゲームが始まります。左右にスワイプ（PCではドラッグ）して桜を見回し、光る花びらを8枚集めます。速く払うと指を離したあと少し回り、触り直すと止まります。右上を押すとやり直せます。時間制限はありません。
 
-Swipe or drag horizontally to walk around the cherry tree and collect eight petals. There is no time limit. Tap the top-right counter to reset.
+Open the page to start. Swipe or drag to walk around the cherry tree and collect eight petals. A quick flick coasts briefly; touch again to stop. Tap the top-right counter to reset. There is no time limit.
 
-- **撮影**: Blenderで1°刻みの360方向を撮影。1枚128×128、足元の基準点は固定。Blenderの書き出し処理でPyxel標準16色に合わせ、背景の透過を保持。
-- **ゲーム**: Pyxelで角度に合った画像を切り替え。ゲーム画面全体も標準16色。ブラウザ版はWebAssemblyで動作。
-- **ソース / Source**: [編集用ZIP](./Hanabira360-Standard-Pyxel-Pages.zip) を展開し、[最新のスワイプ差分](./Hanabira360-Swipe-Only-R3-overlay.zip) を重ねます。Blender再生成用の素材とスクリプト、Pyxelのゲームコード、公開用のWeb一式、日英README、検査コードを同梱。展開後の README.md に再現手順と同梱ライブラリのライセンスを記載しています。
+- **撮影**: Blenderで1°刻みの360方向を撮影。1枚128×128、足元の基準点は固定。書き出し時にPyxel標準16色へ合わせ、背景の透過を保持。
+- **ゲーム**: Pyxelで角度に合った画像を描画。ゲーム画面全体も標準16色。ブラウザ版はWebAssemblyで動作。
+- **ソース / Source**: [基本ファイル](./Hanabira360-Standard-Pyxel-Pages.zip) を展開し、[スワイプ差分](./Hanabira360-Swipe-Only-R3-overlay.zip)、[直接起動と慣性の差分](./Hanabira360-Autostart-Coast-R4-overlay.zip) の順で重ねます。再現手順と依存ライブラリのライセンスは展開後の README.md にあります。
