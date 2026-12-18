@@ -17,15 +17,17 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Unpack the verified static site and the swipe update
+      - name: Unpack the verified game, swipe controls and direct startup
         shell: bash
         run: |
           set -euo pipefail
           base=Hanabira360-Standard-Pyxel-Pages.zip
           swipe=Hanabira360-Swipe-Only-R3-overlay.zip
-          printf '%s  %s\n' 488b1a30b346221b1b95b92df939d0effd2cc7f965233c48e017f886a6684559 "$base" e8837bf989cd918c8f90df1940def07bc7e286b7dfbc614d6feb27bb653ffdeb "$swipe" | sha256sum -c -
+          coast=Hanabira360-Autostart-Coast-R4-overlay.zip
+          printf '%s  %s\n' 488b1a30b346221b1b95b92df939d0effd2cc7f965233c48e017f886a6684559 "$base" e8837bf989cd918c8f90df1940def07bc7e286b7dfbc614d6feb27bb653ffdeb "$swipe" 27ff9853b535d75b26201a6628950820dfd68e599daff6cacdbd21d309163647 "$coast" | sha256sum -c -
           unzip -q "$base" 'docs/*'
           unzip -oq "$swipe" docs/index.html docs/Hanabira360.pyxapp
+          unzip -oq "$coast" docs/index.html
           test -f docs/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
