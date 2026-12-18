@@ -24,12 +24,14 @@ jobs:
           coast=Hanabira360-Autostart-Coast-R4-overlay.zip
           parallax=Hanabira360-Parallax-R5-overlay.zip
           soft=Hanabira360-Parallax-R6-overlay.zip
-          printf '%s %s\n' 488b1a30b346221b1b95b92df939d0effd2cc7f965233c48e017f886a6684559 "$base" e8837bf989cd918c8f90df1940def07bc7e286b7dfbc614d6feb27bb653ffdeb "$swipe" 27ff9853b535d75b26201a6628950820dfd68e599daff6cacdbd21d309163647 "$coast" 2864cc877242c58f27b6320cbfaff669d3fcdac76f579372ca8e1ce8f5e5b297 "$parallax" e37001303a2f0e5a01bfcea153bca1f14a1fa315260566aa95a65ff4768db2d9 "$soft" | sha256sum -c -
+          bloom=Hanabira360-Ash-Bloom-R7-overlay.zip
+          printf '%s %s\n' 488b1a30b346221b1b95b92df939d0effd2cc7f965233c48e017f886a6684559 "$base" e8837bf989cd918c8f90df1940def07bc7e286b7dfbc614d6feb27bb653ffdeb "$swipe" 27ff9853b535d75b26201a6628950820dfd68e599daff6cacdbd21d309163647 "$coast" 2864cc877242c58f27b6320cbfaff669d3fcdac76f579372ca8e1ce8f5e5b297 "$parallax" e37001303a2f0e5a01bfcea153bca1f14a1fa315260566aa95a65ff4768db2d9 "$soft" f258bf42196dda63ab1d353215e40377e64c11c80c3583e86d4c527ce76caf14 "$bloom" | sha256sum -c -
           unzip -q "$base" 'docs/*'
           unzip -oq "$swipe" docs/index.html docs/Hanabira360.pyxapp
           unzip -oq "$coast" docs/index.html
           unzip -oq "$parallax" docs/index.html docs/Hanabira360.pyxapp
           unzip -oq "$soft" docs/index.html docs/Hanabira360.pyxapp
+          unzip -oq "$bloom" docs/index.html docs/Hanabira360.pyxapp
           test -s docs/index.html && test -s docs/Hanabira360.pyxapp
       - uses: actions/upload-pages-artifact@v3
         with:
