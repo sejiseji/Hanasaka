@@ -78,6 +78,8 @@ jobs:
           unzip -p "$stockorbit" docs/Hanabira360-R32.pyxapp > docs/r32/Hanabira360-R32.pyxapp
           cp -a docs/vendor docs/r32/vendor
           test -s docs/r32/index.html && test -s docs/r32/Hanabira360-R32.pyxapp && test -s docs/r32/vendor/pyxel.js
+          cp docs/r32/index.html docs/index.html
+          cp docs/r32/Hanabira360-R32.pyxapp docs/Hanabira360-R32.pyxapp
           test -s docs/index.html && test -s docs/Hanabira360.pyxapp
       - uses: actions/upload-pages-artifact@v3
         with:
