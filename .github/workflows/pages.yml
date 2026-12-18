@@ -35,7 +35,8 @@ jobs:
           clear=Hanabira360-Clear-Ground-R15-overlay.zip
           native=Hanasaka-Native-Pyxel-Startup-R16-overlay.zip
           six=Hanasaka-Six-Trees-R17-overlay.zip
-          printf '%s %s\n' 488b1a30b346221b1b95b92df939d0effd2cc7f965233c48e017f886a6684559 "$base" e8837bf989cd918c8f90df1940def07bc7e286b7dfbc614d6feb27bb653ffdeb "$swipe" 27ff9853b535d75b26201a6628950820dfd68e599daff6cacdbd21d309163647 "$coast" 2864cc877242c58f27b6320cbfaff669d3fcdac76f579372ca8e1ce8f5e5b297 "$parallax" e37001303a2f0e5a01bfcea153bca1f14a1fa315260566aa95a65ff4768db2d9 "$soft" f258bf42196dda63ab1d353215e40377e64c11c80c3583e86d4c527ce76caf14 "$bloom" f5fc05b1b614e2e75993d5db80a6b112c926dbed868068ac0cc709ae3602a7b8 "$stagger" 3215864852f4b1b788b7f0ad3f3ba78cdb134b2dbf6eb76895ac3b9f044df205 "$sundog" 291ae4be30c597032761956b06cecd1f992d4f074a3949cfbb7b54cbb8993cc8 "$akita" 5295262cff88dcc4e62887d8848a33fe5cbae3fb4dd70d4b528d641a4baf6cc4 "$tail" 70e4d35576524d5cd838470d7a0b2874001d9c88118cf8e41e976bcd127eb3c3 "$focus" 33ad168e0062c27e04d598d16a9846e57843e044f07dab8513effcb36c27a42e "$high" 7d46639edcf8081853d4bb3a5f8e471e0b7cb07e91a6c76a18b5149d172ea572 "$smooth" 6342b8ef1cf9f30de842a8227bd907f6784c15740582b07ec812c89b166edd9c "$clear" bfde93a3944db6fdbd4a2f7228e32b52237a81b89efdaaa250faf6399f9d66cd "$native" 1ce83b767a6822b0e14f6fd239923204ae78c8130fd411fb330a2a6e71cdd3e5 "$six" | sha256sum -c -
+          louder=Hanasaka-Louder-Sound-R21-overlay.zip
+          printf '%s %s\n' 488b1a30b346221b1b95b92df939d0effd2cc7f965233c48e017f886a6684559 "$base" e8837bf989cd918c8f90df1940def07bc7e286b7dfbc614d6feb27bb653ffdeb "$swipe" 27ff9853b535d75b26201a6628950820dfd68e599daff6cacdbd21d309163647 "$coast" 2864cc877242c58f27b6320cbfaff669d3fcdac76f579372ca8e1ce8f5e5b297 "$parallax" e37001303a2f0e5a01bfcea153bca1f14a1fa315260566aa95a65ff4768db2d9 "$soft" f258bf42196dda63ab1d353215e40377e64c11c80c3583e86d4c527ce76caf14 "$bloom" f5fc05b1b614e2e75993d5db80a6b112c926dbed868068ac0cc709ae3602a7b8 "$stagger" 3215864852f4b1b788b7f0ad3f3ba78cdb134b2dbf6eb76895ac3b9f044df205 "$sundog" 291ae4be30c597032761956b06cecd1f992d4f074a3949cfbb7b54cbb8993cc8 "$akita" 5295262cff88dcc4e62887d8848a33fe5cbae3fb4dd70d4b528d641a4baf6cc4 "$tail" 70e4d35576524d5cd838470d7a0b2874001d9c88118cf8e41e976bcd127eb3c3 "$focus" 33ad168e0062c27e04d598d16a9846e57843e044f07dab8513effcb36c27a42e "$high" 7d46639edcf8081853d4bb3a5f8e471e0b7cb07e91a6c76a18b5149d172ea572 "$smooth" 6342b8ef1cf9f30de842a8227bd907f6784c15740582b07ec812c89b166edd9c "$clear" bfde93a3944db6fdbd4a2f7228e32b52237a81b89efdaaa250faf6399f9d66cd "$native" 1ce83b767a6822b0e14f6fd239923204ae78c8130fd411fb330a2a6e71cdd3e5 "$six" 46fac4ae10959ff4cc5ad6dba4b3e2118cc96b711fcc5f3cea5e7beb4cfd6fcf "$louder" | sha256sum -c -
           unzip -q "$base" 'docs/*'
           unzip -oq "$swipe" docs/index.html docs/Hanabira360.pyxapp
           unzip -oq "$coast" docs/index.html
@@ -52,6 +53,7 @@ jobs:
           unzip -oq "$clear" docs/index.html docs/Hanabira360.pyxapp
           unzip -oq "$native" docs/index.html
           unzip -oq "$six" docs/index.html docs/Hanabira360.pyxapp
+          unzip -oq "$louder" docs/index.html docs/Hanabira360.pyxapp
           test -s docs/index.html && test -s docs/Hanabira360.pyxapp
       - uses: actions/upload-pages-artifact@v3
         with:
