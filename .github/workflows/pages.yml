@@ -109,11 +109,24 @@ jobs:
           unzip -oq "$reverseswipe" docs/index.html docs/Hanabira360-R37.pyxapp
           echo "41fd840fef89a63ef5f9788ed6584d6166c96535c58a77192bd2d3991d12c511  docs/index.html" | sha256sum -c -
           echo "3f7c2f91ec047bd0f95a6dc4060118aeca28d31adbdb9b81aba5cbbc8117a3d9  docs/Hanabira360-R37.pyxapp" | sha256sum -c -
+          maxfreeze=Hanasaka-MAX-Freeze-R38-overlay.zip
+          echo "076d87ddc6617c8a0f7b69878993e6634f871f863be50fe9f6a9a2b0b8fe0868  $maxfreeze" | sha256sum -c -
+          unzip -oq "$maxfreeze" docs/index.html docs/Hanabira360-R38.pyxapp
+          echo "0280c4b6996e8409e23703cbc51e4ff104caeb33671599a2ef4ae6c428482f3f  docs/index.html" | sha256sum -c -
+          echo "a2034f7fcb7f9f29f485d0fa4ed88807fb1ae9c6574fbf7681d7026a002d17b6  docs/Hanabira360-R38.pyxapp" | sha256sum -c -
           python3 - <<'PY'
           from hashlib import sha256
           from pathlib import Path
           import re
-          html = Path('docs/index.html').read_text()
+          launcher = Path('docs/index.html')
+          html = launcher.read_text()
+          # Pyxel/SDL hides the cursor on the game canvas. Restore the native
+          # browser pointer only where a fine pointer is actually available.
+          canvas_style = 'body #canvas{width:100%!important;height:100%!important;image-rendering:pixelated;touch-action:none}'
+          if html.count(canvas_style) != 1:
+              raise SystemExit('Expected exactly one Pyxel canvas style')
+          html = html.replace(canvas_style, canvas_style + '\n@media (any-pointer: fine){body #canvas{cursor:default!important}}')
+          launcher.write_text(html)
           fetches = re.findall(r'fetch\("\./([\w.-]+\.pyxapp)"\)', html)
           names = re.findall(r'name:"([\w.-]+\.pyxapp)"', html)
           pins = re.findall(r'if\(sha!=="([a-f0-9]{64})"\)', html)
